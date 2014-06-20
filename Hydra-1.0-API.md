@@ -31,14 +31,14 @@ hydra.geometry.rect(x, y, w, h)
 hydra.geometry.point(x, y)
 hydra.geometry.size(w, h)
 
-hydra.hotkey(mods, key, fn)  -- valid mods: ["cmd", "ctrl", "alt", "shift"]
-                             -- valid key: 1-char strings; "F1", "Enter", etc
+hydra.hotkey(mods, key, fn)  -- mods: ["cmd", "ctrl", "alt", "shift"]
+                             -- key: 1-char strings; "F1", "Enter", ...
                              -- mods and keys are case-insensitive
 hydra.hotkey:enable()   -- returns self for convenience
 hydra.hotkey:disable()  -- returns self for convenience
 hydra.hotkey.keys       -- any hotkey that's ever been registered
 
-hydra.menu.show(fn) -- fn must return an ordered table of menu-rows with keys:
+hydra.menu.show(fn) -- must return an ordered table of menu-rows with keys:
                     --   title, fn, checked (optional), disabled (optional)
 hydra.menu.hide()
 

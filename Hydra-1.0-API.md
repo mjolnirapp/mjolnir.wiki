@@ -10,6 +10,8 @@ hydra.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
 hydra.alert(...) = hydra.alert.show(...)
 hydra.alert.show(str, seconds = 2.0)
 
+hydra.repl.show()
+
 hydra.app.runningapps()
 hydra.app.launchorfocus(name)
 hydra.app.appforpid(pid)

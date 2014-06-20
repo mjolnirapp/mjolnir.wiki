@@ -5,6 +5,7 @@ hydra.showabout()
 hydra.fileexists(path) -- returns exists, isdir
 hydra.resourcesdir
 hydra.reload()
+hydra.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
 
 hydra.alert(...) = hydra.alert.show(...)
 hydra.alert.show(str, seconds = 2.0)

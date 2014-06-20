@@ -11,6 +11,9 @@ hydra.alert(...) = hydra.alert.show(...)
 hydra.alert.show(str, seconds = 2.0)
 
 hydra.app.runningapps()
+hydra.app.launchorfocus(name)
+hydra.app.appforpid(pid)
+hydra.app.appsforbundleid()
 hydra.app:allwindows()
 hydra.app:visiblewindows()
 hydra.app:activate()
@@ -20,6 +23,8 @@ hydra.app:hide()
 hydra.app:kill()
 hydra.app:kill9()
 hydra.app:ishidden()
+hydra.app:bundleid()
+hydra.app.pid
 
 hydra.autolaunch.get() -- i.e. launch at login
 hydra.autolaunch.set(bool)

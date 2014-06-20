@@ -31,74 +31,70 @@ hydra.geometry.rect(x, y, w, h)
 hydra.geometry.point(x, y)
 hydra.geometry.size(w, h)
 
-hotkey.new(mods, key, fn)  -- valid mods: ["cmd", "ctrl", "alt", "shift"]
-                           -- valid key: 1-char strings; "F1", "Enter", etc
-                           -- mods and keys are case-insensitive
-hotkey.bind(mods, key, fn) -- shortcut for hotkey.new(...):enable()
-hotkey:enable()
-hotkey:disable()
+hydra.hotkey(mods, key, fn)  -- valid mods: ["cmd", "ctrl", "alt", "shift"]
+                             -- valid key: 1-char strings; "F1", "Enter", etc
+                             -- mods and keys are case-insensitive
+hydra.hotkey:enable()   -- returns self for convenience
+hydra.hotkey:disable()  -- returns self for convenience
+hydra.hotkey.keys       -- any hotkey that's ever been registered
 
-menu.show(fn) -- fn must return an ordered table of menu-rows with keys:
-              --   title, fn, checked (optional), disabled (optional)
-menu.hide()
+hydra.menu.show(fn) -- fn must return an ordered table of menu-rows with keys:
+                    --   title, fn, checked (optional), disabled (optional)
+hydra.menu.hide()
 
-mouse.capture()
-mouse:restore()
+hydra.mouse.get() -- returns point
+hydra.mouse.set(point)
 
-pathwatcher.new(path, fn)
-pathwatcher:start()
-pathwatcher:stop()
+hydra.pathwatcher(path, fn) -- returns pathwatcher
+hydra.pathwatcher:start()
+hydra.pathwatcher:stop()
 
-hydra.show_about_panel()
-hydra.quit()
-hydra.reload()
+hydra.screen.allscreens()
+hydra.screen.mainscreen()
+hydra.screen:frame()
+hydra.screen:visibleframe()
+hydra.screen:frame_including_dock_and_menu()
+hydra.screen:frame_without_dock_or_menu()
+hydra.screen:next()
+hydra.screen:previous()
 
-screen.all()
-screen.main()
-screen:frame()
-screen:visible_frame()
-screen:frame_including_dock_and_menu()
-screen:frame_without_dock_or_menu()
-screen:next()
-screen:previous()
+hydra.timer.doafter(sec, fn)
+hydra.timer(sec, fn) -- returns new timer
+hydra.timer:start()
+hydra.timer:stop()
 
-timer.doafter(sec, fn)
-timer.newinterval(sec, fn)
-timer:start()
-timer:stop()
+hydra.fn.map(t, fn)
+hydra.fn.filter(t, fn)
+hydra.fn.contains(t, el)
+hydra.fn.indexof(t, el)
+hydra.fn.concat(t1, t2) -- mutates t1
+hydra.fn.mapcat(t, fn)
+hydra.fn.reduce(t, fn)
 
-util.map(t, fn)
-util.filter(t, fn)
-util.contains(t, el)
-util.indexof(t, el)
-util.concat(t1, t2) -- note: mutates t1
-util.mapcat(t, fn)
-util.reduce(t, fn)
-
-window.allwindows()
-window.focusedwindow()
-window.visiblewindows()
-window.visible_windows_sorted_by_recency() -- experimental
-window:focus()
-window:size()
-window:topleft()
-window:frame()
-window:setsize(s)
-window:settopleft(tl)
-window:setframe(f)
-window:isvisible()
-window:isstandard() -- i.e. not weird
-window:isminimized()
-window:minimize()
-window:unminimize()
-window:other_windows_on_same_screen()
-window:other_windows_on_all_screens()
-window:app()
-window:title()
-window:maximize()
-window:screen()
-window:subrole()
-window:role()
+hydra.window.allwindows()
+hydra.window.focusedwindow()
+hydra.window.visiblewindows()
+hydra.window.visible_windows_sorted_by_recency() -- experimental
+hydra.window:focus()
+hydra.window:size()
+hydra.window:topleft()
+hydra.window:frame()
+hydra.window:setsize(s)
+hydra.window:settopleft(tl)
+hydra.window:setframe(f)
+hydra.window:isvisible()
+hydra.window:isstandard() -- i.e. not weird
+hydra.window:isminimized()
+hydra.window:minimize()
+hydra.window:unminimize()
+hydra.window:otherwindows_samescreen()
+hydra.window:otherwindows_allscreens()
+hydra.window:app()
+hydra.window:title()
+hydra.window:maximize()
+hydra.window:screen()
+hydra.window:subrole()
+hydra.window:role()
 ~~~
 
 ## Lua standard library

@@ -20,8 +20,8 @@ hydra.app:kill()
 hydra.app:kill9()
 hydra.app:ishidden()
 
-hydra.autolaunch.get()      -- gets whether Hydra will launch at login
-hydra.autolaunch.set(bool)  -- sets whether Hydra will launch at login
+hydra.autolaunch.get() -- i.e. launch at login
+hydra.autolaunch.set(bool)
 
 hydra.geometry.rectmidpoint(r)
 hydra.geometry.intersectionrect(r1, r2)

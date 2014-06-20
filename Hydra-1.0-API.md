@@ -1,108 +1,108 @@
-## Hydra library
+## Hydra API
 
 ~~~lua
-hydra.showabout()
-hydra.fileexists(path) -- returns exists, isdir
-hydra.resourcesdir
-hydra.reload()
-hydra.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
+api.showabout()
+api.fileexists(path) -- returns exists, isdir
+api.resourcesdir
+api.reload()
+api.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
 
-hydra.alert(...) = hydra.alert.show(...)
-hydra.alert.show(str, seconds = 2.0)
+api.alert(...) = api.alert.show(...)
+api.alert.show(str, seconds = 2.0)
 
-hydra.repl.show()
+api.repl.show()
 
-hydra.app.runningapps()
-hydra.app.launchorfocus(name)
-hydra.app.appforpid(pid)
-hydra.app.appsforbundleid()
-hydra.app:allwindows()
-hydra.app:visiblewindows()
-hydra.app:activate()
-hydra.app:title()
-hydra.app:show()
-hydra.app:hide()
-hydra.app:kill()
-hydra.app:kill9()
-hydra.app:ishidden()
-hydra.app:bundleid()
-hydra.app.pid
+api.app.runningapps()
+api.app.launchorfocus(name)
+api.app.appforpid(pid)
+api.app.appsforbundleid()
+api.app:allwindows()
+api.app:visiblewindows()
+api.app:activate()
+api.app:title()
+api.app:show()
+api.app:hide()
+api.app:kill()
+api.app:kill9()
+api.app:ishidden()
+api.app:bundleid()
+api.app.pid
 
-hydra.autolaunch.get() -- i.e. launch at login
-hydra.autolaunch.set(bool)
+api.autolaunch.get() -- i.e. launch at login
+api.autolaunch.set(bool)
 
-hydra.geometry.rectmidpoint(r)
-hydra.geometry.intersectionrect(r1, r2)
-hydra.geometry.rotate(point, aroundpoint, ntimes = 1) -- counter-clockwise
-hydra.geometry.hypot(p)
-hydra.geometry.rect(x, y, w, h)
-hydra.geometry.point(x, y)
-hydra.geometry.size(w, h)
+api.geometry.rectmidpoint(r)
+api.geometry.intersectionrect(r1, r2)
+api.geometry.rotate(point, aroundpoint, ntimes = 1) -- counter-clockwise
+api.geometry.hypot(p)
+api.geometry.rect(x, y, w, h)
+api.geometry.point(x, y)
+api.geometry.size(w, h)
 
-hydra.hotkey(mods, key, fn)  -- mods: ["cmd", "ctrl", "alt", "shift"]
+api.hotkey(mods, key, fn)  -- mods: ["cmd", "ctrl", "alt", "shift"]
                              -- key: 1-char strings; "F1", "Enter", ...
                              -- mods and keys are case-insensitive
-hydra.hotkey:enable()   -- returns self for convenience
-hydra.hotkey:disable()  -- returns self for convenience
-hydra.hotkey.keys       -- any hotkey that's ever been registered
+api.hotkey:enable()   -- returns self for convenience
+api.hotkey:disable()  -- returns self for convenience
+api.hotkey.keys       -- any hotkey that's ever been registered
 
-hydra.menu.show(fn) -- must return an ordered table of menu-rows with keys:
+api.menu.show(fn) -- must return an ordered table of menu-rows with keys:
                     --   title, fn, checked (optional), disabled (optional)
-hydra.menu.hide()
+api.menu.hide()
 
-hydra.mouse.get() -- returns point
-hydra.mouse.set(point)
+api.mouse.get() -- returns point
+api.mouse.set(point)
 
-hydra.pathwatcher(path, fn) -- returns pathwatcher
-hydra.pathwatcher:start()
-hydra.pathwatcher:stop()
+api.pathwatcher(path, fn) -- returns pathwatcher
+api.pathwatcher:start()
+api.pathwatcher:stop()
 
-hydra.screen.allscreens()
-hydra.screen.mainscreen()
-hydra.screen:frame()
-hydra.screen:visibleframe()
-hydra.screen:frame_including_dock_and_menu()
-hydra.screen:frame_without_dock_or_menu()
-hydra.screen:next()
-hydra.screen:previous()
+api.screen.allscreens()
+api.screen.mainscreen()
+api.screen:frame()
+api.screen:visibleframe()
+api.screen:frame_including_dock_and_menu()
+api.screen:frame_without_dock_or_menu()
+api.screen:next()
+api.screen:previous()
 
-hydra.timer.doafter(sec, fn)
-hydra.timer(sec, fn) -- returns new timer
-hydra.timer:start()
-hydra.timer:stop()
+api.timer.doafter(sec, fn)
+api.timer(sec, fn) -- returns new timer
+api.timer:start()
+api.timer:stop()
 
-hydra.fn.map(t, fn)
-hydra.fn.filter(t, fn)
-hydra.fn.contains(t, el)
-hydra.fn.indexof(t, el)
-hydra.fn.concat(t1, t2) -- mutates t1
-hydra.fn.mapcat(t, fn)
-hydra.fn.reduce(t, fn)
+api.fn.map(t, fn)
+api.fn.filter(t, fn)
+api.fn.contains(t, el)
+api.fn.indexof(t, el)
+api.fn.concat(t1, t2) -- mutates t1
+api.fn.mapcat(t, fn)
+api.fn.reduce(t, fn)
 
-hydra.window.allwindows()
-hydra.window.focusedwindow()
-hydra.window.visiblewindows()
-hydra.window.visible_windows_sorted_by_recency() -- experimental
-hydra.window:focus()
-hydra.window:size()
-hydra.window:topleft()
-hydra.window:frame()
-hydra.window:setsize(s)
-hydra.window:settopleft(tl)
-hydra.window:setframe(f)
-hydra.window:isvisible()
-hydra.window:isstandard() -- i.e. not weird
-hydra.window:isminimized()
-hydra.window:minimize()
-hydra.window:unminimize()
-hydra.window:otherwindows_samescreen()
-hydra.window:otherwindows_allscreens()
-hydra.window:app()
-hydra.window:title()
-hydra.window:maximize()
-hydra.window:screen()
-hydra.window:subrole()
-hydra.window:role()
+api.window.allwindows()
+api.window.focusedwindow()
+api.window.visiblewindows()
+api.window.visible_windows_sorted_by_recency() -- experimental
+api.window:focus()
+api.window:size()
+api.window:topleft()
+api.window:frame()
+api.window:setsize(s)
+api.window:settopleft(tl)
+api.window:setframe(f)
+api.window:isvisible()
+api.window:isstandard() -- i.e. not weird
+api.window:isminimized()
+api.window:minimize()
+api.window:unminimize()
+api.window:otherwindows_samescreen()
+api.window:otherwindows_allscreens()
+api.window:app()
+api.window:title()
+api.window:maximize()
+api.window:screen()
+api.window:subrole()
+api.window:role()
 ~~~
 
 ## Lua standard library

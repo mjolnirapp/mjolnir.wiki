@@ -33,18 +33,20 @@ api.autolaunch.set(bool)
 
 api.geometry.rectmidpoint(r)
 api.geometry.intersectionrect(r1, r2)
-api.geometry.rotate(point, aroundpoint, ntimes = 1) -- counter-clockwise
+api.geometry.rotateccw(point, aroundpoint, ntimes = 1)
 api.geometry.hypot(p)
 api.geometry.rect(x, y, w, h)
 api.geometry.point(x, y)
 api.geometry.size(w, h)
 
-api.hotkey(mods, key, fn)  -- mods: ["cmd", "ctrl", "alt", "shift"]
-                             -- key: 1-char strings; "F1", "Enter", ...
-                             -- mods and keys are case-insensitive
+-- valid mods: {"cmd", "ctrl", "alt", "shift"}
+-- valid keys: 1-char strings, "F1", "Enter", etc
+-- both mods and keys are case-insensitive
+api.hotkey(mods, key, fn)
+api.hotkey.bind(mods, key, fn) -- shortcut for hotkey(...):enable()
 api.hotkey:enable()   -- returns self for convenience
 api.hotkey:disable()  -- returns self for convenience
-api.hotkey.keys       -- any hotkey that's ever been registered
+api.hotkey.keys  -- any hotkey that's ever been registered
 
 api.menu.show(fn) -- must return an ordered table of menu-rows with keys:
                     --   title, fn, checked (optional), disabled (optional)

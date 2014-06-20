@@ -1,27 +1,35 @@
 ## Hydra library
 
 ~~~lua
-alert.show(str, seconds = 2.0)
+hydra.showabout()
+hydra.fileexists(path) -- returns exists, isdir
+hydra.resourcesdir
+hydra.reload()
 
-app.running_apps()
-app:all_windows()
-app:visible_windows()
-app:activate()
-app:title()
-app:ishidden()
-app:show()
-app:hide()
-app:kill()
-app:kill9()
+hydra.alert(...) = hydra.alert.show(...)
+hydra.alert.show(str, seconds = 2.0)
 
-autolaunch.get()     -- boolean, whether Hydra will launch at login
-autolaunch.enable()  -- sets Hydra to launch at login
-autolaunch.disable() -- sets Hydra to not launch at login
+hydra.app.runningapps()
+hydra.app:allwindows()
+hydra.app:visiblewindows()
+hydra.app:activate()
+hydra.app:title()
+hydra.app:show()
+hydra.app:hide()
+hydra.app:kill()
+hydra.app:kill9()
+hydra.app:ishidden()
 
-geometry.rectmidpoint(r)
-geometry.rectintersection(r1, r2)
-geometry.rotate(point, aroundpoint, ntimes = 1) -- counter-clockwise
-geometry.hypot(p)
+hydra.autolaunch.get()      -- gets whether Hydra will launch at login
+hydra.autolaunch.set(bool)  -- sets whether Hydra will launch at login
+
+hydra.geometry.rectmidpoint(r)
+hydra.geometry.intersectionrect(r1, r2)
+hydra.geometry.rotate(point, aroundpoint, ntimes = 1) -- counter-clockwise
+hydra.geometry.hypot(p)
+hydra.geometry.rect(x, y, w, h)
+hydra.geometry.point(x, y)
+hydra.geometry.size(w, h)
 
 hotkey.new(mods, key, fn)  -- valid mods: ["cmd", "ctrl", "alt", "shift"]
                            -- valid key: 1-char strings; "F1", "Enter", etc

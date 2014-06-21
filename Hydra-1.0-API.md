@@ -12,7 +12,7 @@ api.focushydra()
 api.call(fn, ...) -- higher-level than pcall
 api.errorhandler -- error handler for api.call: function(err) ... end
 
-api.repl.show()
+api.repl.open()
 
 api.app.runningapps()
 api.app.launchorfocus(name)

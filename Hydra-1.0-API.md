@@ -7,6 +7,9 @@ api.resourcesdir
 api.reload()
 api.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
 
+api.call(fn, ...) -- higher-level than pcall
+api.errorhandler -- your custom error handler for api.call: function(err) ... end
+
 api.alert(...) = api.alert.show(...)
 api.alert.show(str, seconds = 2.0)
 

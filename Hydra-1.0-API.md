@@ -106,6 +106,14 @@ api.window:maximize()
 api.window:screen()
 api.window:subrole()
 api.window:role()
+api.window:windows_to_east()
+api.window:windows_to_west()
+api.window:windows_to_north()
+api.window:windows_to_south()
+api.window:focuswindow_east()
+api.window:focuswindow_west()
+api.window:focuswindow_north()
+api.window:focuswindow_south()
 ~~~
 
 ## Lua standard library

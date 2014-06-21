@@ -6,12 +6,11 @@ api.fileexists(path) -- returns exists, isdir
 api.resourcesdir
 api.reload()
 api.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
+api.alert(str, seconds = 2.0)
+api.focushydra()
 
 api.call(fn, ...) -- higher-level than pcall
 api.errorhandler -- error handler for api.call: function(err) ... end
-
-api.alert(...) = api.alert.show(...)
-api.alert.show(str, seconds = 2.0)
 
 api.repl.show()
 
@@ -126,6 +125,7 @@ api.window:focuswindow_south()
 api.textgrid.open()
 api.textgrid.resized -- function()
 api.textgrid.keydown -- function({cmd, ctrl, alt, key})
+api.textgrid:focus()
 api.textgrid:close()
 api.textgrid:getsize()
 api.textgrid:resize(size)

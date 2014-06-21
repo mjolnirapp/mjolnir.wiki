@@ -68,6 +68,7 @@ api.screen:frame_without_dock_or_menu()
 api.screen:next()
 api.screen:previous()
 
+api.timer.runonce(fn)
 api.timer.doafter(sec, fn)
 api.timer(sec, fn) -- returns new timer
 api.timer:start()

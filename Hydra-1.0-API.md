@@ -1,21 +1,7 @@
 ## Hydra API
 
 ~~~lua
-api.window.focusedwindow()
-api.window.visible_windows_sorted_by_recency() -- experimental
-api.window:size()
-api.window:topleft()
-api.window:setsize(s)
-api.window:settopleft(tl)
-api.window:isstandard() -- i.e. not weird
-api.window:isminimized()
-api.window:minimize()
-api.window:unminimize()
-api.window:app()
-api.window:maximize()
-api.window:screen()
-api.window:subrole()
-api.window:role()
+Coming soon!
 ~~~
 
 ## Lua standard library

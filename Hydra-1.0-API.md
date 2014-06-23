@@ -40,17 +40,6 @@ api.screen:frame_without_dock_or_menu()
 api.screen:next()
 api.screen:previous()
 
-api.timer.runonce(fn)
-api.timer.doafter(sec, fn)
-api.timer(sec, fn) -- returns new timer
-api.timer:start()
-api.timer:stop()
-api.timer.seconds(n)
-api.timer.minutes(n)
-api.timer.hours(n)
-api.timer.days(n)
-api.timer.weeks(n)
-
 api.window.allwindows()
 api.window.focusedwindow()
 api.window.visiblewindows()

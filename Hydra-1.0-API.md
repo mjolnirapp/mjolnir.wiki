@@ -1,24 +1,6 @@
 ## Hydra API
 
 ~~~lua
-api.resourcesdir
-
-api.app.runningapps()
-api.app.launchorfocus(name)
-api.app.appforpid(pid)
-api.app.appsforbundleid()
-api.app:allwindows()
-api.app:visiblewindows()
-api.app:activate()
-api.app:title()
-api.app:show()
-api.app:hide()
-api.app:kill()
-api.app:kill9()
-api.app:ishidden()
-api.app:bundleid()
-api.app.pid
-
 api.window.allwindows()
 api.window.focusedwindow()
 api.window.visiblewindows()

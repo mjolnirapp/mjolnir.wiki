@@ -19,18 +19,6 @@ api.app:ishidden()
 api.app:bundleid()
 api.app.pid
 
-api.geometry.rectmidpoint(r)
-api.geometry.intersectionrect(r1, r2)
-api.geometry.rotateccw(point, aroundpoint, ntimes = 1)
-api.geometry.hypot(p)
-api.geometry.rect(x, y, w, h)
-api.geometry.point(x, y)
-api.geometry.size(w, h)
-
-api.pathwatcher(path, fn) -- returns pathwatcher
-api.pathwatcher:start()
-api.pathwatcher:stop()
-
 api.screen.allscreens()
 api.screen.mainscreen()
 api.screen:frame()

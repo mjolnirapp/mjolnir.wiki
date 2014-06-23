@@ -33,19 +33,6 @@ api.window:focuswindow_east()
 api.window:focuswindow_west()
 api.window:focuswindow_north()
 api.window:focuswindow_south()
-
-api.textgrid.open()
-api.textgrid.resized -- function()
-api.textgrid.keydown -- function({cmd, ctrl, alt, key})
-api.textgrid:focus()
-api.textgrid:close()
-api.textgrid:getsize()
-api.textgrid:resize(size)
-api.textgrid:clear(bg)
-api.textgrid:set(char, x, y, fg, bg)
-api.textgrid:usefont(name, pointsize)
-api.textgrid:getfont() -- returns name, pointsize
-api.textgrid:settitle(title)
 ~~~
 
 ## Lua standard library

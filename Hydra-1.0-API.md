@@ -19,15 +19,6 @@ api.app:ishidden()
 api.app:bundleid()
 api.app.pid
 
-api.screen.allscreens()
-api.screen.mainscreen()
-api.screen:frame()
-api.screen:visibleframe()
-api.screen:frame_including_dock_and_menu()
-api.screen:frame_without_dock_or_menu()
-api.screen:next()
-api.screen:previous()
-
 api.window.allwindows()
 api.window.focusedwindow()
 api.window.visiblewindows()

@@ -1,18 +1,7 @@
 ## Hydra API
 
 ~~~lua
-api.showabout()
-api.fileexists(path) -- returns exists, isdir
 api.resourcesdir
-api.reload()
-api.require(userfile) -- i.e. "foo" loads ~/.hydra/foo.lua
-api.alert(str, seconds = 2.0)
-api.focushydra()
-
-api.call(fn, ...) -- higher-level than pcall
-api.errorhandler -- error handler for api.call: function(err) ... end
-
-api.repl.open()
 
 api.app.runningapps()
 api.app.launchorfocus(name)
@@ -30,9 +19,6 @@ api.app:ishidden()
 api.app:bundleid()
 api.app.pid
 
-api.autolaunch.get() -- i.e. launch at login
-api.autolaunch.set(bool)
-
 api.geometry.rectmidpoint(r)
 api.geometry.intersectionrect(r1, r2)
 api.geometry.rotateccw(point, aroundpoint, ntimes = 1)
@@ -40,22 +26,6 @@ api.geometry.hypot(p)
 api.geometry.rect(x, y, w, h)
 api.geometry.point(x, y)
 api.geometry.size(w, h)
-
--- valid mods: {"cmd", "ctrl", "alt", "shift"}
--- valid keys: 1-char strings, "F1", "Enter", etc
--- both mods and keys are case-insensitive
-api.hotkey(mods, key, fn)
-api.hotkey.bind(mods, key, fn) -- shortcut for hotkey(...):enable()
-api.hotkey:enable()   -- returns self for convenience
-api.hotkey:disable()  -- returns self for convenience
-api.hotkey.keys  -- any hotkey that's ever been registered
-
-api.menu.show(fn) -- must return an ordered table of menu-rows with keys:
-                    --   title, fn, checked (optional), disabled (optional)
-api.menu.hide()
-
-api.mouse.get() -- returns point
-api.mouse.set(point)
 
 api.pathwatcher(path, fn) -- returns pathwatcher
 api.pathwatcher:start()
@@ -80,14 +50,6 @@ api.timer.minutes(n)
 api.timer.hours(n)
 api.timer.days(n)
 api.timer.weeks(n)
-
-api.fn.map(t, fn)
-api.fn.filter(t, fn)
-api.fn.contains(t, el)
-api.fn.indexof(t, el)
-api.fn.concat(t1, t2) -- mutates t1
-api.fn.mapcat(t, fn)
-api.fn.reduce(t, fn)
 
 api.window.allwindows()
 api.window.focusedwindow()

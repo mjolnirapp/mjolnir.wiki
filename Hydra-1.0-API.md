@@ -1,8 +1,6 @@
 ## Hydra API
 
-~~~lua
 Coming soon!
-~~~
 
 ## Lua standard library
 

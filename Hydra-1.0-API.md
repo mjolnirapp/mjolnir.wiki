@@ -1,31 +1,36 @@
 ## Hydra API
 
 ~~~lua
+api.call(fn, ...) -> ... -- Just like pcall, except that failures are handled using api.errorhandler
+api.douserfile(name) -- Convenience wrapper around dofile() and api.userfile(name)
+api.errorhandler = function(err) -- Error handler for api.call; intended for you to set, not for third party libs
+api.reload() -- Reloads your init-file. Makes sure to clear any state that makes sense to clear (hotkeys, pathwatchers, etc).
+api.resourcesdir -> string -- The location of the built-in lua source files.
+api.userfile(name) -- Returns the full path to the file ~/.hydra/{name}.lua
+api.uuid() -> string -- Returns a UUID as a string
+
 api.alert(str, seconds = 2) -- Shows a message in large words briefly in the middle of the screen.
 api.fileexists(path) -> exists, isdir -- Checks if a file exists, and whether it's a directory.
 api.focushydra() -- Makes Hydra the currently focused app; useful in combination with textgrids.
 api.showabout() -- Displays the standard OS X about panel; implicitly focuses Hydra.
 
-api.app:activate() -> bool -- Tries to activate the app (make it focused) and returns its success.
-api.app:allwindows() -> window[] -- Returns all open windows owned by the given app.
 api.app.appforpid(pid) -> app or nil -- Returns the running app for the given pid, if it exists.
 api.app.appsforbundleid(bundleid) -> app[] -- Returns any running apps that have the given bundleid.
+api.app.launchorfocus(name) -- Launches the app with the given name, or activates it if it's already running.
+api.app.runningapps() -> app[] -- Returns all running apps.
+api.app:activate() -> bool -- Tries to activate the app (make it focused) and returns its success.
+api.app:allwindows() -> window[] -- Returns all open windows owned by the given app.
 api.app:bundleid() -> string -- Returns the bundle identifier of the app.
 api.app:hide() -- Hides the app (and all its windows).
 api.app:ishidden() -> bool -- Returns whether the app is currently hidden.
 api.app:kill() -- Tries to terminate the app.
 api.app:kill9() -- Assuredly terminates the app.
-api.app.launchorfocus(name) -- Launches the app with the given name, or activates it if it's already running.
-api.app.runningapps() -> app[] -- Returns all running apps.
 api.app:show() -- Unhides the app (and all its windows) if it's hidden. Yeah, this method name should probably be renamed.
 api.app:title() -> string -- Returns the localized name of the app (in UTF8).
 api.app:visiblewindows() -> win[] -- Returns only the app's windows that are visible.
 
 api.autolaunch.get() -> bool -- Returns whether Hydra launches when you login.
 api.autolaunch.set(bool) -- Sets whether Hydra launches when you login.
-
-
-
 
 api.fn.concat(t1, t2) -- Adds all elements of t2 to the end of t1.
 api.fn.contains(t, el) -> bool -- Returns whether a table contains a given element.
@@ -44,10 +49,10 @@ api.geometry.rotateccw(point, aroundpoint, ntimes = 1) -> point -- Rotates a poi
 api.geometry.size(w, h) -> size -- Convenience function for creating a size-table.
 
 api.hotkey.bind(...) -> hotkey -- Shortcut for: return api.hotkey.new(...):enable()
- -- 
 api.hotkey.disableall() -- Disables all hotkeys; automatically called when user config reloads.
-api.hotkey:enable() -> hotkey -- Registers the hotkey's fn as the callback when the user presses key while holding mods.
 api.hotkey.new(mods, key, fn) -> hotkey -- Creates a new hotkey that can be enabled. Mods is a table containing any of the elements {cmd, ctrl, alt, shift}. Key may be any 1-character string, or 'F1', 'Enter', etc. Both are case-insensitive. The hotkey has the public fields: key, mods, fn.
+api.hotkey:disable() -> self -- Disables the given hotkey; does not remove it from api.hotkey.keys.
+api.hotkey:enable() -> hotkey -- Registers the hotkey's fn as the callback when the user presses key while holding mods.
 
 api.log.addhandler(fn(str)) -> index -- Registers a function to handle new log lines.
 api.log.lines = {} -- List of lines logged so far; caps at api.log.maxlines. You may clear it by setting it to {} yourself.
@@ -67,39 +72,37 @@ api.notify.unregister(id) -- Unregisters a function to no longer be called when 
 api.notify.unregisterall() -- Unregisters all functions registered for notification-clicks; called automatically when user config reloads.
 
 api.pathwatcher.new(path, fn()) -- Returns a new pathwatcher that can be started and stopped. Contains fields: path, fn.
+api.pathwatcher.stopall() -- Calls p:stop() for all started pathwatchers; called automatically when user config reloads.
 api.pathwatcher:start() -- Registers pathwatcher's fn as a callback when pathwatcher's path or any descendent changes.
 api.pathwatcher:stop() -- Unregisters pathwatcher's fn so it won't be called again until the pathwatcher is restarted.
-api.pathwatcher.stopall() -- Calls p:stop() for all started pathwatchers; called automatically when user config reloads.
-
 
 api.repl.open() -> textgrid -- Opens a (primitive) REPL that has full access to Hydra's API
 
-
 api.screen.allscreens() -> screen[] -- Returns all the screens there are.
 api.screen.frame(screen) -> rect -- Returns a screen's frame in its own coordinate space.
-api.screen:frame_including_dock_and_menu() -> rect -- Returns the screen's rect in absolute coordinates, including the dock and menu.
-api.screen:frame_without_dock_or_menu() -> rect -- Returns the screen's rect in absolute coordinates, without the dock or menu.
 api.screen.mainscreen() -> screen -- Returns the 'main' screen, i.e. the one containing the currently focused window.
-api.screen:next() -> screen -- Returns the screen 'after' this one; I have no idea how they're ordered though.
-api.screen:previous() -> screen -- Returns the screen 'before' this one; I have no idea how they're ordered though.
 api.screen.settint(redarray, greenarray, bluearray) -- Set the tint on a screen; experimental.
 api.screen.visibleframe(screen) -> rect -- Returns a screen's frame in its own coordinate space, without the dock or menu.
+api.screen:frame_including_dock_and_menu() -> rect -- Returns the screen's rect in absolute coordinates, including the dock and menu.
+api.screen:frame_without_dock_or_menu() -> rect -- Returns the screen's rect in absolute coordinates, without the dock or menu.
+api.screen:next() -> screen -- Returns the screen 'after' this one; I have no idea how they're ordered though.
+api.screen:previous() -> screen -- Returns the screen 'before' this one; I have no idea how they're ordered though.
 
+api.textgrid.closeall() -- Closes all non-protected textgrids; called automatically when user config is reloaded.
+api.textgrid.open() -> textgrid -- Opens a new textgrid window.
+api.textgrid.textgrids = {} -- All currently open textgrid windows; do not mutate this at all.
 api.textgrid:clear(bg) -- Clears the textgrid and sets its background color to bg, a CSS-like string.
 api.textgrid:close() -- Closes the given textgrid window.
-api.textgrid.closeall() -- Closes all non-protected textgrids; called automatically when user config is reloaded.
 api.textgrid:closed = function() -- Calls the given function when the textgrid is closed. Defaults to nil.
 api.textgrid:focus() -- Brings the textgrid to front and focuses it; implicitly focuses Hydra.
 api.textgrid:getfont() -> name, pointsize -- Gets the name and pointsize currently used in the textgrid.
 api.textgrid:getsize() -> size -- Returns the size (nubmer of rows and columns) as a size-table with keys {x,y}.
 api.textgrid:keydown = function(t) -- Calls the given function when a key is pressed in the focused textgrid. The table t contains keys {ctrl, alt, cmd, key}. Defaults to nil.
 api.textgrid:livelong() -- Prevents the textgrid from closing when your config is reloaded.
-api.textgrid.open() -> textgrid -- Opens a new textgrid window.
 api.textgrid:resize(size) -- Resizes the textgrid to the number of rows and columns given in the size-table with keys {x,y}.
 api.textgrid:resized = function() -- Calls the given function when the textgrid is resized. Defaults to nil.
 api.textgrid:set(char, x, y, fg, bg) -- Sets the given character in the given position, where char is a UTF8 character thingy, x and y are grid spaces, fg and bg are CSS-like strings.
 api.textgrid:settitle(title) -- Changes the title of the textgrid window.
-api.textgrid.textgrids = {} -- All currently open textgrid windows; do not mutate this at all.
 api.textgrid:usefont(name, pointsize) -- Sets the new font of the textgrid, potentially changing its visible size (no resize event is fired).
 
 api.timer.days(n) -> sec -- Returns the number of days in seconds.
@@ -109,23 +112,23 @@ api.timer.minutes(n) -> sec -- Returns the number of minutes in seconds.
 api.timer.new(seconds, fn) -> timer -- Creates a new timer that can be started. Has the fields: seconds, fn.
 api.timer.runonce(fn()) -- Runs the function exactly once in the entire lifespan of Hydra; reset only when you quit/restart.
 api.timer.seconds(n) -> sec -- Returns the number of seconds in seconds.
-api.timer:start() -> timer -- Begins to execute timer.fn every timer.seconds; calling this does not cause an initial firing of the timer immediately.
-api.timer:stop() -> timer -- Stops the timer's fn from getting called until started again.
 api.timer.stopall() -- Stops all running timers; called automatically when user config reloads.
 api.timer.weeks(n) -> sec -- Returns the number of weeks in seconds.
+api.timer:start() -> timer -- Begins to execute timer.fn every timer.seconds; calling this does not cause an initial firing of the timer immediately.
+api.timer:stop() -> timer -- Stops the timer's fn from getting called until started again.
 
 api.updates.available = function(newversion, currentversion, changelog) -- Called when an update is avaiable, determined by api.updates.check(). Default implementation pushes a notification about it with the tag 'showupdate'.
 api.updates.check() -- Checks (over the internet) for an update. If one is available, calls api.updates.available(newversion, currentversion, changelog).
 api.updates.install() -- Installs the update, if it was made available by api.updates.check(); restarts the app.
 api.updates.notyet = function() -- Called when no update is avaiable, determined by api.updates.check(); default implementation does nothing.
 
-
-
 api.window.allwindows() -> win[] -- Returns all windows
+api.window.focusedwindow() -> window -- Returns the focused window, or nil.
+api.window.visible_windows_sorted_by_recency() -> win[] -- Experimental.
+api.window.visiblewindows() -> win[] -- Get all windows on all screens that match api.window.isvisible.
 api.window:app() -> app -- Returns the app that the window belongs to.
 api.window:becomemain() -> bool -- Make this window the main window of the given application; deos not implicitly focus the app.
 api.window:focus() -> bool -- Try to make this window focused.
-api.window.focusedwindow() -> window -- Returns the focused window, or nil.
 api.window:focuswindow_east() -- Focus the first focus-able window to the east of this one.
 api.window:focuswindow_north() -- Focus the first focus-able window to the north of this one.
 api.window:focuswindow_south() -- Focus the first focus-able window to the south of this one.
@@ -148,8 +151,6 @@ api.window:subrole() -> string -- Returns the subrole of the window, whatever th
 api.window:title() -> string -- Returns the title of the window (as UTF8).
 api.window:topleft() -> point -- The top-left corner of the window in absolute coordinates.
 api.window:unminimize() -- Un-minimizes the window.
-api.window.visible_windows_sorted_by_recency() -> win[] -- Experimental.
-api.window.visiblewindows() -> win[] -- Get all windows on all screens that match api.window.isvisible.
 api.window:windows_to_east() -- Get all windows east of this one, ordered by closeness.
 api.window:windows_to_north() -- Get all windows north of this one, ordered by closeness.
 api.window:windows_to_south() -- Get all windows south of this one, ordered by closeness.

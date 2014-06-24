@@ -2,16 +2,9 @@
 
 ~~~lua
 api.alert(str, seconds = 2) -- Shows a message in large words briefly in the middle of the screen.
-api.call(fn, ...) -> ... -- Just like pcall, except that failures are handled using api.errorhandler
-api.douserfile(name) -- Convenience wrapper around dofile() and api.userfile(name)
-api.errorhandler = function(err) -- Error handler for api.call; intended for you to set, not for third party libs
 api.fileexists(path) -> exists, isdir -- Checks if a file exists, and whether it's a directory.
 api.focushydra() -- Makes Hydra the currently focused app; useful in combination with textgrids.
-api.reload() -- Reloads your init-file. Makes sure to clear any state that makes sense to clear (hotkeys, pathwatchers, etc).
-api.resourcesdir -> string -- The location of the built-in lua source files.
 api.showabout() -- Displays the standard OS X about panel; implicitly focuses Hydra.
-api.userfile(name) -- Returns the full path to the file ~/.hydra/{name}.lua
-api.uuid() -> string -- Returns a UUID as a string
 
 api.app:activate() -> bool -- Tries to activate the app (make it focused) and returns its success.
 api.app:allwindows() -> window[] -- Returns all open windows owned by the given app.
@@ -31,7 +24,8 @@ api.app:visiblewindows() -> win[] -- Returns only the app's windows that are vis
 api.autolaunch.get() -> bool -- Returns whether Hydra launches when you login.
 api.autolaunch.set(bool) -- Sets whether Hydra launches when you login.
 
-doc(thing) -- Prints documentation on the given thing.
+
+
 
 api.fn.concat(t1, t2) -- Adds all elements of t2 to the end of t1.
 api.fn.contains(t, el) -> bool -- Returns whether a table contains a given element.
@@ -77,7 +71,9 @@ api.pathwatcher:start() -- Registers pathwatcher's fn as a callback when pathwat
 api.pathwatcher:stop() -- Unregisters pathwatcher's fn so it won't be called again until the pathwatcher is restarted.
 api.pathwatcher.stopall() -- Calls p:stop() for all started pathwatchers; called automatically when user config reloads.
 
+
 api.repl.open() -> textgrid -- Opens a (primitive) REPL that has full access to Hydra's API
+
 
 api.screen.allscreens() -> screen[] -- Returns all the screens there are.
 api.screen.frame(screen) -> rect -- Returns a screen's frame in its own coordinate space.
@@ -122,6 +118,8 @@ api.updates.available = function(newversion, currentversion, changelog) -- Calle
 api.updates.check() -- Checks (over the internet) for an update. If one is available, calls api.updates.available(newversion, currentversion, changelog).
 api.updates.install() -- Installs the update, if it was made available by api.updates.check(); restarts the app.
 api.updates.notyet = function() -- Called when no update is avaiable, determined by api.updates.check(); default implementation does nothing.
+
+
 
 api.window.allwindows() -> win[] -- Returns all windows
 api.window:app() -> app -- Returns the app that the window belongs to.

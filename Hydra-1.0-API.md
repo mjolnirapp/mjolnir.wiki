@@ -67,7 +67,7 @@ api.menu.show(fn() -> itemstable) -- Shows Hyra's menubar icon. The function sho
 api.mouse.get() -> point -- Returns the current location of the mouse on the current screen as a point.
 api.mouse.set(point) -- Moves the mouse to the given location on the current screen.
 
-api.notify.clicked(tag) -- Called when an Apple notification created by Hydra is clicked. Tag is the string given when showing the notification, used for distinguishing notifications.
+api.notify.unregister(id) -- Unregisters a function to no longer be called when an Apple notification with the given tag is clicked.
 api.notify.show(title, subtitle, text, tag) -- Show an Apple notification. Tag is a unique string that identifies this notification, and will be passed to api.notify.clicked() if the notification is clicked. None of the strings are optional, though they may each be blank.
 
 api.pathwatcher.new(path, fn()) -- Returns a new pathwatcher that can be started and stopped. Contains fields: path, fn.
@@ -117,6 +117,7 @@ api.timer.weeks(n) -> sec -- Returns the number of weeks in seconds.
 api.updates.available = function(newversion, currentversion, changelog) -- Called when an update is avaiable, determined by api.updates.check(). Default implementation pushes a notification about it with the tag 'showupdate'.
 api.updates.check() -- Checks (over the internet) for an update. If one is available, calls api.updates.available(newversion, currentversion, changelog).
 api.updates.install() -- Installs the update, if it was made available by api.updates.check(); restarts the app.
+api.updates.notyet = function() -- Called when no update is avaiable, determined by api.updates.check(); default implementation does nothing.
 
 api.window.allwindows() -> win[] -- Returns all windows
 api.window:app() -> app -- Returns the app that the window belongs to.

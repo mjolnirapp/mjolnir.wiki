@@ -8,7 +8,7 @@ api.errorhandler = function(err) -- Error handler for api.call; intended for you
 api.fileexists(path) -> exists, isdir -- Checks if a file exists, and whether it's a directory.
 api.focushydra() -- Makes Hydra the currently focused app; useful in combination with textgrids.
 api.reload() -- Reloads your init-file. Makes sure to clear any state that makes sense to clear (hotkeys, pathwatchers, etc).
-api.doc.api.resourcesdir -> string -- The location of the built-in lua source files.
+api.resourcesdir -> string -- The location of the built-in lua source files.
 api.showabout() -- Displays the standard OS X about panel; implicitly focuses Hydra.
 api.userfile(name) -- Returns the full path to the file ~/.hydra/{name}.lua
 api.uuid() -> string -- Returns a UUID as a string
@@ -50,9 +50,9 @@ api.geometry.rotateccw(point, aroundpoint, ntimes = 1) -> point -- Rotates a poi
 api.geometry.size(w, h) -> size -- Convenience function for creating a size-table.
 
 api.hotkey.bind(...) -> hotkey -- Shortcut for: return api.hotkey.new(...):enable()
-api.hotkey:disable() -> self -- Disables the given hotkey; does not remove it from api.hotkey.keys.
+ -- 
+api.hotkey.disableall() -- Disables all hotkeys; automatically called when user config reloads.
 api.hotkey:enable() -> hotkey -- Registers the hotkey's fn as the callback when the user presses key while holding mods.
-api.hotkey.keys = {} -- List of all hotkeys registered since last reload; also includes currently-disabled hotkeys.
 api.hotkey.new(mods, key, fn) -> hotkey -- Creates a new hotkey that can be enabled. Mods is a table containing any of the elements {cmd, ctrl, alt, shift}. Key may be any 1-character string, or 'F1', 'Enter', etc. Both are case-insensitive. The hotkey has the public fields: key, mods, fn.
 
 api.log.addhandler(fn(str)) -> index -- Registers a function to handle new log lines.
@@ -70,10 +70,12 @@ api.mouse.set(point) -- Moves the mouse to the given location on the current scr
 api.notify.register(tag, fn()) -> id -- Registers a function to be called when an Apple notification with the given tag is clicked.
 api.notify.show(title, subtitle, text, tag) -- Show an Apple notification. Tag is a unique string that identifies this notification, and will be passed to api.notify.clicked() if the notification is clicked. None of the strings are optional, though they may each be blank.
 api.notify.unregister(id) -- Unregisters a function to no longer be called when an Apple notification with the given tag is clicked.
+api.notify.unregisterall() -- Unregisters all functions registered for notification-clicks; called automatically when user config reloads.
 
 api.pathwatcher.new(path, fn()) -- Returns a new pathwatcher that can be started and stopped. Contains fields: path, fn.
 api.pathwatcher:start() -- Registers pathwatcher's fn as a callback when pathwatcher's path or any descendent changes.
 api.pathwatcher:stop() -- Unregisters pathwatcher's fn so it won't be called again until the pathwatcher is restarted.
+api.pathwatcher.stopall() -- Calls p:stop() for all started pathwatchers; called automatically when user config reloads.
 
 api.repl.open() -> textgrid -- Opens a (primitive) REPL that has full access to Hydra's API
 
@@ -89,6 +91,7 @@ api.screen.visibleframe(screen) -> rect -- Returns a screen's frame in its own c
 
 api.textgrid:clear(bg) -- Clears the textgrid and sets its background color to bg, a CSS-like string.
 api.textgrid:close() -- Closes the given textgrid window.
+api.textgrid.closeall() -- Closes all non-protected textgrids; called automatically when user config is reloaded.
 api.textgrid:closed = function() -- Calls the given function when the textgrid is closed. Defaults to nil.
 api.textgrid:focus() -- Brings the textgrid to front and focuses it; implicitly focuses Hydra.
 api.textgrid:getfont() -> name, pointsize -- Gets the name and pointsize currently used in the textgrid.
@@ -110,9 +113,9 @@ api.timer.minutes(n) -> sec -- Returns the number of minutes in seconds.
 api.timer.new(seconds, fn) -> timer -- Creates a new timer that can be started. Has the fields: seconds, fn.
 api.timer.runonce(fn()) -- Runs the function exactly once in the entire lifespan of Hydra; reset only when you quit/restart.
 api.timer.seconds(n) -> sec -- Returns the number of seconds in seconds.
-api.timer:start(timer) -> timer -- Begins to execute timer.fn every timer.seconds; calling this does not cause an initial firing of the timer immediately.
-api.timer:stop(timer) -> timer -- Stops the timer's fn from getting called until started again.
-api.timer.timers = {} -- Contains all active timers; do not mutate.
+api.timer:start() -> timer -- Begins to execute timer.fn every timer.seconds; calling this does not cause an initial firing of the timer immediately.
+api.timer:stop() -> timer -- Stops the timer's fn from getting called until started again.
+api.timer.stopall() -- Stops all running timers; called automatically when user config reloads.
 api.timer.weeks(n) -> sec -- Returns the number of weeks in seconds.
 
 api.updates.available = function(newversion, currentversion, changelog) -- Called when an update is avaiable, determined by api.updates.check(). Default implementation pushes a notification about it with the tag 'showupdate'.

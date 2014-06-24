@@ -114,6 +114,7 @@ api.timer:stop(timer) -> timer -- Stops the timer's fn from getting called until
 api.timer.timers = {} -- Contains all active timers; do not mutate.
 api.timer.weeks(n) -> sec -- Returns the number of weeks in seconds.
 
+api.updates.available = function(newversion, currentversion, changelog) -- Called when an update is avaiable, determined by api.updates.check(). Default implementation pushes a notification about it with the tag 'showupdate'.
 api.updates.check() -- Checks (over the internet) for an update. If one is available, calls api.updates.available(newversion, currentversion, changelog).
 api.updates.install() -- Installs the update, if it was made available by api.updates.check(); restarts the app.
 

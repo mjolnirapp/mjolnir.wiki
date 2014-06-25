@@ -106,6 +106,7 @@ api.textgrid:resized = function() -- Calls the given function when the textgrid 
 api.textgrid:set(char, x, y, fg, bg) -- Sets the given character in the given position, where char is a UTF8 character thingy, x and y are grid spaces, fg and bg are CSS-like strings.
 api.textgrid:settitle(title) -- Changes the title of the textgrid window.
 api.textgrid:usefont(name, pointsize) -- Sets the new font of the textgrid, potentially changing its visible size (no resize event is fired).
+api.textgrid:window() -> window -- Returns the api.window that represents this textgrid.
 
 api.timer.days(n) -> sec -- Returns the number of days in seconds.
 api.timer.doafter(sec, fn()) -- Runs the function after sec seconds.
@@ -132,6 +133,7 @@ api.webview:setborderless(bool) -- Set whether a webview window has a border.
 api.webview:sethasshadow(bool) -- Set whether a webview window has a shadow.
 api.webview:setignoresmouse(bool) -- Set whether a webview window can be interacted with via the mouse.
 api.webview:settitle(string) -- Set the title of a webview window.
+api.webview:window() -> window -- Return the api.window that represents the given webview.
 
 api.window.allwindows() -> win[] -- Returns all windows
 api.window.focusedwindow() -> window -- Returns the focused window, or nil.

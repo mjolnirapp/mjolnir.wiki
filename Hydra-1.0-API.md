@@ -126,6 +126,7 @@ api.webview.clicked = function(str) -- When a link is clicked with a URL like 'h
 api.webview.closed = function() -- Called (if set) when the webview closes.
 api.webview.open() -- Opens and returns a new webview instance; as with all other Hydra objects, it's just a table, and you're free to set whatever keys you want on it.
 api.webview:loadfile(path) -- Loads the given file in the web view.
+api.webview:loadstring(string, basepath) -- Loads the given string in the webview; basepath must be an absolute path.
 api.webview:loadurl(url) -- Loads the given URL in the webview.
 api.webview:setborderless(bool) -- Set whether a webview window has a border.
 api.webview:sethasshadow(bool) -- Set whether a webview window has a shadow.

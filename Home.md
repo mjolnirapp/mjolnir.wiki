@@ -1,1 +1,4 @@
-Welcome to the Hydra wiki!
+- [[Hydra 1.0 API documentation]]
+- [[Lua 5.2 documentation quick-links]]
+- [[Useful Hydra libraries]]
+- [[Other people's configs]]

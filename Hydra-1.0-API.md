@@ -10,6 +10,7 @@ api.userfile(name) -- Returns the full path to the file ~/.hydra/{name}.lua
 api.uuid() -> string -- Returns a UUID as a string
 
 api.alert(str, seconds = 2) -- Shows a message in large words briefly in the middle of the screen.
+api.check_accessibility(shouldprompt) -> isenabled -- Returns whether accessibility is enabled. If passed `true`, promtps the user to enable it.
 api.fileexists(path) -> exists, isdir -- Checks if a file exists, and whether it's a directory.
 api.focushydra() -- Makes Hydra the currently focused app; useful in combination with textgrids.
 api.showabout() -- Displays the standard OS X about panel; implicitly focuses Hydra.
@@ -31,6 +32,7 @@ api.app:visiblewindows() -> win[] -- Returns only the app's windows that are vis
 
 api.autolaunch.get() -> bool -- Returns whether Hydra launches when you login.
 api.autolaunch.set(bool) -- Sets whether Hydra launches when you login.
+
 
 api.fn.concat(t1, t2) -- Adds all elements of t2 to the end of t1.
 api.fn.contains(t, el) -> bool -- Returns whether a table contains a given element.
@@ -98,7 +100,7 @@ api.textgrid:focus() -- Brings the textgrid to front and focuses it; implicitly 
 api.textgrid:getfont() -> name, pointsize -- Gets the name and pointsize currently used in the textgrid.
 api.textgrid:getsize() -> size -- Returns the size (nubmer of rows and columns) as a size-table with keys {x,y}.
 api.textgrid:keydown = function(t) -- Calls the given function when a key is pressed in the focused textgrid. The table t contains keys {ctrl, alt, cmd, key}. Defaults to nil.
-api.textgrid:livelong() -- Prevents the textgrid from closing when your config is reloaded.
+api.textgrid:protect() -- Prevents the textgrid from closing when your config is reloaded.
 api.textgrid:resize(size) -- Resizes the textgrid to the number of rows and columns given in the size-table with keys {x,y}.
 api.textgrid:resized = function() -- Calls the given function when the textgrid is resized. Defaults to nil.
 api.textgrid:set(char, x, y, fg, bg) -- Sets the given character in the given position, where char is a UTF8 character thingy, x and y are grid spaces, fg and bg are CSS-like strings.
@@ -117,10 +119,13 @@ api.timer.weeks(n) -> sec -- Returns the number of weeks in seconds.
 api.timer:start() -> timer -- Begins to execute timer.fn every timer.seconds; calling this does not cause an initial firing of the timer immediately.
 api.timer:stop() -> timer -- Stops the timer's fn from getting called until started again.
 
-api.updates.available = function(newversion, currentversion, changelog) -- Called when an update is avaiable, determined by api.updates.check(). Default implementation pushes a notification about it with the tag 'showupdate'.
-api.updates.check() -- Checks (over the internet) for an update. If one is available, calls api.updates.available(newversion, currentversion, changelog).
-api.updates.install() -- Installs the update, if it was made available by api.updates.check(); restarts the app.
-api.updates.notyet = function() -- Called when no update is avaiable, determined by api.updates.check(); default implementation does nothing.
+api.updates.available = function(isavailable) -- Called after api.updates.check() runs, with a boolean parameter specifying whether an update is available. Default implementation pushes a notification when an update is available with the tag 'showupdate'.
+api.updates.check() -- Checks for an update. If one is available, calls api.updates.available(true); otherwise calls api.updates.available(false).
+
+api.webview.open() -- Opens and returns a new webview instance; as with all other Hydra objects, it's just a table, and you're free to set whatever keys you want on it.
+api.webview:loadfile(path) -- Loads the given file into the web view.
+api.webview:setborderless(bool) -- Set whether a webview window has a border.
+api.webview:settitle(string) -- Set the title of a webview window.
 
 api.window.allwindows() -> win[] -- Returns all windows
 api.window.focusedwindow() -> window -- Returns the focused window, or nil.

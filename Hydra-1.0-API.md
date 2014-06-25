@@ -122,9 +122,14 @@ api.timer:stop() -> timer -- Stops the timer's fn from getting called until star
 api.updates.available = function(isavailable) -- Called after api.updates.check() runs, with a boolean parameter specifying whether an update is available. Default implementation pushes a notification when an update is available with the tag 'showupdate'.
 api.updates.check() -- Checks for an update. If one is available, calls api.updates.available(true); otherwise calls api.updates.available(false).
 
+api.webview.clicked = function(str) -- When a link is clicked with a URL like 'hydra:foo', this function is called (if set) with 'foo' as its argument.
+api.webview.closed = function() -- Called (if set) when the webview closes.
 api.webview.open() -- Opens and returns a new webview instance; as with all other Hydra objects, it's just a table, and you're free to set whatever keys you want on it.
-api.webview:loadfile(path) -- Loads the given file into the web view.
+api.webview:loadfile(path) -- Loads the given file in the web view.
+api.webview:loadurl(url) -- Loads the given URL in the webview.
 api.webview:setborderless(bool) -- Set whether a webview window has a border.
+api.webview:sethasshadow(bool) -- Set whether a webview window has a shadow.
+api.webview:setignoresmouse(bool) -- Set whether a webview window can be interacted with via the mouse.
 api.webview:settitle(string) -- Set the title of a webview window.
 
 api.window.allwindows() -> win[] -- Returns all windows

@@ -1,4 +1,4 @@
-- [[Hydra 1.0 API documentation]]
+- [[Hydra 1.0 API]]
 - [[Lua 5.2 documentation quick-links]]
 - [[Useful Hydra libraries]]
 - [[Other people's configs]]

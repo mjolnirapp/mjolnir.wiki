@@ -1,6 +1,6 @@
-`grid.lua v2014.06.29`
-
 ~~~lua
+-- grid.lua v2014.06.29
+
 ext.grid = {}
 
 ext.grid.MARGINX = 5

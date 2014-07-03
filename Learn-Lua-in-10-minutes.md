@@ -15,6 +15,8 @@ a = 2         -- still good, since 'a' was already defined as a local above
 b = 'foobar'  -- BAD! 'b' was never declared, now it's a global. dang.
 ~~~
 
+Anything you would indent, typically creates a new scope that's gone at the end of the indentation.
+
 ## Data types
 
 | Type      | Description                                           |

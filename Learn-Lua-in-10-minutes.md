@@ -4,6 +4,17 @@ This guide is for programmers who already know their stuff but just don't know L
 
 The definitive guide is the official manual, which is surprisingly short and readable: http://www.lua.org/manual/5.2/
 
+## Scope
+
+Always use `local`:
+
+~~~lua
+local a = 1   -- good!
+a = 2         -- still good, since 'a' was already defined as a local above
+
+b = 'foobar'  -- BAD! 'b' was never declared, now it's a global. dang.
+~~~
+
 ## Data types
 
 | Type      | Description                                           |
@@ -25,10 +36,26 @@ The definitive guide is the official manual, which is surprisingly short and rea
 - Subscripting doesn't work; to get a single character, use `mystr:sub(i,i)`.
 - Escapes are mostly normal; you may run into oddities, in which case consult the manual.
 - Look at `string` module for most string operations.
+- If you want raw string literals without worrying about escaping, use the `[[foo\nbar]]`` syntax.
 
 ### Tables
 
+~~~lua
+local t = {}  -- create new table
+t.a = 1       -- sets a key
+print(t.a)    -- this prints 1
+print(t["a"]) -- this prints 1
 
+foo["a"] = 2  -- another way to set keys
+print(t.a)    -- this prints 2
+print(t["a"]) -- this prints 2
+
+foo["foo bar"] = 3  -- keys can be any string
+print(t["foo bar"]) -- this prints 3
+~~~
+
+- Accessing a key that wasn't set gives you `nil`.
+- To "delete" a key from a table, just set it to `nil`.
 
 ## Control flow
 

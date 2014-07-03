@@ -37,7 +37,7 @@ Anything you would indent, typically creates a new scope that's gone at the end 
 - Escapes are mostly normal; you may run into oddities, in which case consult the manual.
 - Look at `string` module for most string operations.
 - The `"foo"` and `'foo'` forms are literally identical.
-- To create raw string without having to escape, use the `[[foo\nbar]]`` syntax.
+- To create raw string without having to escape, use the `[[foo\nbar]]` syntax.
 
 ### Tables
 

@@ -1,1 +1,1 @@
-- [sdegutis's init.lua](https://github.com/sdegutis/dotfiles/blob/master/mac/.hydra/init.lua)
+- [sdegutis's init.lua](https://github.com/sdegutis/dotfiles/blob/osx/home/.hydra/init.lua)

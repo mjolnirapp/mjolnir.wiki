@@ -19,7 +19,7 @@ The definitive guide is the official manual, which is surprisingly short and rea
 
 ## Control flow
 
-#### if
+### if
 
 Here's the gist of it. The `then`s are necessary. Newlines aren't. They're a statement, not an expression, so you can't return anything from them.
 
@@ -35,7 +35,7 @@ end
 if expression then do_stuff() else do_other_stuff() end
 ~~~
 
-#### for
+### for
 
 There are two forms. Here's the numbers way:
 

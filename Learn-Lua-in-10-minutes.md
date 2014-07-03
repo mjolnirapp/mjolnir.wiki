@@ -17,11 +17,27 @@ The definitive guide is the official manual, which is surprisingly short and rea
 | userdata  | stuff only C code can create and modify               |
 | thread    | dunno, never use them; I think it's for coroutines    |
 
+### Strings
+
+- They're immutable.
+- Concatenation is like `'foo' .. 'bar' == 'foobar'`
+- No interpolation; use `string.format` instead.
+- Subscripting doesn't work; to get a single character, use `mystr:sub(i,i)`.
+- Escapes are mostly normal; you may run into oddities, in which case consult the manual.
+- Look at `string` module for most string operations.
+
+### Tables
+
+
+
 ## Control flow
 
-### if
+### If/Else
 
-Here's the gist of it. The `then`s are necessary. Newlines aren't. They're a statement, not an expression, so you can't return anything from them.
+- The `then`s are necessary.
+- Newlines aren't.
+- They're a statement, not an expression, so you can't return anything from them.
+- `expression` passes if it's not `false` or `nil`.
 
 ~~~lua
 if expression then
@@ -35,9 +51,11 @@ end
 if expression then do_stuff() else do_other_stuff() end
 ~~~
 
-### for
+### For
 
-There are two forms. Here's the numbers way:
+There are two forms.
+
+Here's the numbers way:
 
 ~~~lua
 for i = 1, 10 do
@@ -57,7 +75,9 @@ for k, v in pairs(some_table) do
 end
 ~~~
 
-The order of `pairs` isn't defined though. For arrays, use `ipairs`.
+The order of `pairs` isn't defined though.
+
+For sequential tables (with numeric keys), use `ipairs`:
 
 ~~~lua
 for i, v in ipairs(some_sequential_table) do

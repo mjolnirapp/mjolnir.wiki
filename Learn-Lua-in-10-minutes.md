@@ -2,7 +2,7 @@
 
 This guide is for programmers who already know their stuff but just don't know Lua specifically.
 
-The definitive guide is the official manual, which is surprisingly short and readable: http://www.lua.org/manual/5.2/
+The definitive guide is [the official manual](http://www.lua.org/manual/5.2/), which is surprisingly short and readable.
 
 ## Scope
 

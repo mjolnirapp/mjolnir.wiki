@@ -2,3 +2,4 @@
 - [Keith Smiley's hydra directory](https://github.com/Keithbsmiley/dotfiles/tree/master/hydra)
 - [Szymon Kaliski's hydra config](https://github.com/szymonkaliski/Dotfiles/blob/master/Dotfiles/hydra.lua)
 - [myeyesareblind hydra config - showing modal key](https://gist.github.com/myeyesareblind/e3f1465ac7df875ea3d9)
+- [nifoc's hydra directory](https://github.com/nifoc/dotfiles/tree/master/hydra)

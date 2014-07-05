@@ -103,11 +103,11 @@ function ext.grid.resizewindow_thinner()
 end
 
 function ext.grid.pushwindow_down()
-  ext.grid.adjust_focused_window(function(f) f.y = 1; f.h = 1 end)
+  ext.grid.adjust_focused_window(function(f) f.y = math.min(f.y + 1, ext.grid.GRIDHEIGHT - f.h) end)
 end
 
 function ext.grid.pushwindow_up()
-  ext.grid.adjust_focused_window(function(f) f.y = 0; f.h = 1 end)
+  ext.grid.adjust_focused_window(function(f) f.y = math.max(f.y - 1, 0) end)
 end
 
 function ext.grid.resizewindow_shorter()

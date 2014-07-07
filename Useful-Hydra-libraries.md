@@ -1,1 +1,2 @@
 - [[grid.lua]]
+- [[appfinder.lua]]

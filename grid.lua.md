@@ -1,5 +1,5 @@
 ~~~lua
--- grid.lua v2014.07.05
+-- grid.lua v2014.07.07
 
 ext.grid = {}
 
@@ -111,10 +111,10 @@ function ext.grid.pushwindow_up()
 end
 
 function ext.grid.resizewindow_shorter()
-  ext.grid.adjust_focused_window(function(f) f.y = 0; f.h = math.max(f.h - 1, 1) end)
+  ext.grid.adjust_focused_window(function(f) f.y = f.y - 0; f.h = math.max(f.h - 1, 1) end)
 end
 
 function ext.grid.resizewindow_taller()
-  ext.grid.adjust_focused_window(function(f) f.y = 0; f.h = math.min(f.h + 1, ext.grid.GRIDHEIGHT - f.y) end)
+  ext.grid.adjust_focused_window(function(f) f.y = f.y - 0; f.h = math.min(f.h + 1, ext.grid.GRIDHEIGHT - f.y) end)
 end
 ~~~

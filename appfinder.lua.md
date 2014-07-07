@@ -1,4 +1,4 @@
-`-- appfinder.lua v2014.07.07
+``-- appfinder.lua v2014.07.07
 -- cmsj@tenshu.net
 
 ext.appfinder = {}
@@ -41,4 +41,5 @@ end
 --       http://www.lua.org/manual/5.2/manual.html#6.4.1
 function ext.appfinder.app_from_window_title_pattern(pattern)
     return find_application_from_windows(pattern, function(win) return string.match(win:title(), pattern) end)
-end`
+end
+``

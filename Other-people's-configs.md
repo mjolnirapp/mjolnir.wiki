@@ -4,3 +4,4 @@
 - [myeyesareblind hydra config - showing modal key](https://gist.github.com/myeyesareblind/e3f1465ac7df875ea3d9)
 - [nifoc's hydra directory](https://github.com/nifoc/dotfiles/tree/master/hydra)
 - [jhgg's modular hydra config](https://github.com/jhgg/Hydra-Config)
+- [af's hydra directory (including iTunes control)](https://github.com/af/dotfiles/tree/master/hydra)

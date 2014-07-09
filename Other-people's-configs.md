@@ -5,3 +5,4 @@
 - [nifoc's hydra directory](https://github.com/nifoc/dotfiles/tree/master/hydra)
 - [jhgg's modular hydra config](https://github.com/jhgg/Hydra-Config)
 - [af's hydra directory (including iTunes control)](https://github.com/af/dotfiles/tree/master/hydra)
+- [benfb's hydra directory (including Rdio control)](https://github.com/benfb/dotfiles/tree/master/.hydra)

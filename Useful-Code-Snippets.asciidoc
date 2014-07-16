@@ -1,0 +1,11 @@
+## overwrite hotkey.bind
+
+```lua
+local realbind = hotkey.bind
+function hotkey.bind(mods, key, pressedfn, releasedfn)
+    local k = realbind(mods, key, pressedfn, releasedfn)
+    -- do moar things; maybe check `mods` and `key` or something
+    return k
+end
+```
+(quote from [#158](https://github.com/sdegutis/hydra/issues/158#issuecomment-49077944))

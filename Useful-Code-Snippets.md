@@ -8,7 +8,7 @@ function hotkey.bind(mods, key, pressedfn, releasedfn)
     return k
 end
 ```
-(source [#158](https://github.com/sdegutis/hydra/issues/158#issuecomment-49077944))
+(source [# 158](https://github.com/sdegutis/hydra/issues/158#issuecomment-49077944))
 
 
 ### send string instead of key

@@ -8,7 +8,7 @@ function hotkey.bind(mods, key, pressedfn, releasedfn)
     return k
 end
 ```
-(source [# 158](https://github.com/sdegutis/hydra/issues/158#issuecomment-49077944))
+(source [#158](https://github.com/sdegutis/hydra/issues/158#issuecomment-49077944))
 
 
 ### send string instead of key
@@ -25,4 +25,4 @@ for i = 1, #str do event.postkey({}, str:sub(i,i)) end
 ```
 
 
-(source: [187](https://github.com/sdegutis/hydra/issues/187#issuecomment-48846004))
+(source: [#187](https://github.com/sdegutis/hydra/issues/187#issuecomment-48846004))

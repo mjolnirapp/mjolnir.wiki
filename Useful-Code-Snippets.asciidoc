@@ -1,4 +1,4 @@
-## overwrite hotkey.bind
+### overwrite hotkey.bind
 
 ```lua
 local realbind = hotkey.bind

@@ -6,3 +6,4 @@
 - [jhgg's modular hydra config](https://github.com/jhgg/Hydra-Config)
 - [af's hydra directory (including iTunes control)](https://github.com/af/dotfiles/tree/master/hydra)
 - [benfb's hydra directory (including Rdio and Spotify control)](https://github.com/benfb/dotfiles/tree/master/.hydra)
+- [ztomer's modified sdegutis's](https://github.com/ztomer/hydra_config)

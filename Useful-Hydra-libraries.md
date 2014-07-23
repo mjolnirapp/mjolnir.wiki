@@ -1,2 +1,1 @@
-- [[grid.lua]]
-- [[appfinder.lua]]
+This has been replaced by https://github.com/sdegutis/hydra-ext

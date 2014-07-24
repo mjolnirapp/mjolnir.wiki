@@ -1,2 +1,1 @@
-- [Useful Hydra libraries](https://github.com/sdegutis/hydra-ext)
 - [[Other people's configs]]

@@ -12,4 +12,4 @@
 
 #### Other useful resources
 
-- [[Learn Lua in 10 minutes]]
+- [[Learn Lua in 10 minutes]] (unfinished)

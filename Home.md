@@ -1,4 +1,4 @@
-## Other people's configs
+#### Other people's configs
 
 - [sdegutis's init.lua](https://github.com/sdegutis/dotfiles/blob/osx/home/.hydra/init.lua)
 - [Keith Smiley's hydra directory](https://github.com/Keithbsmiley/dotfiles/tree/master/hydra)

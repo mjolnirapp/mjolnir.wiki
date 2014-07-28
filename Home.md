@@ -13,4 +13,4 @@
 
 #### Other useful resources
 
-- [Learn X=Lua in Y minutes](http://learnxinyminutes.com/docs/lua/)
+- [Learn Lua in Y minutes](http://learnxinyminutes.com/docs/lua/)

@@ -9,6 +9,7 @@
 - [af's hydra directory (including iTunes control)](https://github.com/af/dotfiles/tree/master/hydra)
 - [benfb's hydra directory (including Rdio and Spotify control)](https://github.com/benfb/dotfiles/tree/master/.hydra)
 - [ztomer's modified sdegutis's](https://github.com/ztomer/hydra_config)
+- [tsl0922's hydra directory](https://github.com/tsl0922/dotfiles/tree/master/.hydra)
 
 #### Other useful resources
 

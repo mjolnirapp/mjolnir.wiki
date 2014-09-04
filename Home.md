@@ -1,6 +1,9 @@
-#### Other people's configs
+#### Mjolnir configs (new)
 
-- [sdegutis's init.lua](https://github.com/sdegutis/dotfiles/blob/osx/home/.hydra/init.lua)
+- [sdegutis's init.lua](https://github.com/sdegutis/dotfiles/blob/osx/home/.mjolnir/init.lua)
+
+#### Hydra configs (old; just here so they can be updated to Mjolnir)
+
 - [Keith Smiley's hydra directory](https://github.com/Keithbsmiley/dotfiles/tree/master/hydra)
 - [Szymon Kaliski's hydra config](https://github.com/szymonkaliski/Dotfiles/blob/master/Dotfiles/hydra.lua)
 - [myeyesareblind hydra config - showing modal key](https://gist.github.com/myeyesareblind/e3f1465ac7df875ea3d9)

@@ -1,0 +1,10 @@
+https://github.com/mjolnir-io/mjolnir/archive/master.tar.gz
+https://github.com/mjolnir-io/mjolnir-modules/archive/master.tar.gz
+https://github.com/sdegutis/mjolnir.sd.grid/archive/master.tar.gz
+https://github.com/cmsj/mjolnir.cmsj.appfinder/archive/master.tar.gz
+https://github.com/Habbie/mjomatic/archive/master.tar.gz
+https://github.com/Linell/mjolnir.lb.spotify/archive/master.tar.gz
+https://github.com/cmsj/mjolnir.cmsj.caffeinate/archive/master.tar.gz
+https://github.com/Linell/mjolnir.lb.itunes/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.compat_51/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.modules/archive/master.tar.gz

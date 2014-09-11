@@ -1,5 +1,4 @@
 https://github.com/sdegutis/mjolnir/archive/master.tar.gz
-https://github.com/sdegutis/mjolnir.sd.grid/archive/master.tar.gz
 https://github.com/cmsj/mjolnir.cmsj.appfinder/archive/master.tar.gz
 https://github.com/Habbie/mjomatic/archive/master.tar.gz
 https://github.com/Linell/mjolnir.lb.spotify/archive/master.tar.gz

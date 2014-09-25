@@ -15,3 +15,4 @@ https://github.com/asmagill/mjolnir_asm.applistener/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.modal_hotkey/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.pathwatcher/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.utf8_53/archive/master.tar.gz
+https://github.com/BrianGilbert/mjolnir.bg.grid

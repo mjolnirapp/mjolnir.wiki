@@ -11,4 +11,5 @@ https://github.com/asmagill/mjolnir_asm.hydra/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.sys/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.watcher/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.undocumented/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.ui/archive/master.tar.gz
 https://github.com/asmagill/mjolnir_asm.data/archive/master.tar.gz

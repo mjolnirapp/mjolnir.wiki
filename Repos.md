@@ -1,15 +1,15 @@
-* https://github.com/sdegutis/mjolnir/archive/master.tar.gz
-* https://github.com/cmsj/mjolnir.cmsj.appfinder/archive/master.tar.gz
-* https://github.com/Habbie/mjomatic/archive/master.tar.gz
-* https://github.com/Linell/mjolnir.lb.spotify/archive/master.tar.gz
-* https://github.com/cmsj/mjolnir.cmsj.caffeinate/archive/master.tar.gz
-* https://github.com/Linell/mjolnir.lb.itunes/archive/master.tar.gz
-* https://github.com/BrianGilbert/mjolnir.bg.grid/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm._asm/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.ipc/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.hydra/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.sys/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.watcher/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.undocumented/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.ui/archive/master.tar.gz
-* https://github.com/asmagill/mjolnir_asm.data/archive/master.tar.gz
+https://github.com/sdegutis/mjolnir/archive/master.tar.gz
+https://github.com/cmsj/mjolnir.cmsj.appfinder/archive/master.tar.gz
+https://github.com/Habbie/mjomatic/archive/master.tar.gz
+https://github.com/Linell/mjolnir.lb.spotify/archive/master.tar.gz
+https://github.com/cmsj/mjolnir.cmsj.caffeinate/archive/master.tar.gz
+https://github.com/Linell/mjolnir.lb.itunes/archive/master.tar.gz
+https://github.com/BrianGilbert/mjolnir.bg.grid/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm._asm/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.ipc/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.hydra/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.sys/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.watcher/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.undocumented/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.ui/archive/master.tar.gz
+https://github.com/asmagill/mjolnir_asm.data/archive/master.tar.gz

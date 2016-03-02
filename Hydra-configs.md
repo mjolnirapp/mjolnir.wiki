@@ -1,0 +1,3 @@
+- [myeyesareblind hydra config - showing modal key](https://gist.github.com/myeyesareblind/e3f1465ac7df875ea3d9)
+- [jhgg's modular hydra config](https://github.com/jhgg/Hydra-Config)
+- [ztomer's modified sdegutis's](https://github.com/ztomer/hydra_config)
